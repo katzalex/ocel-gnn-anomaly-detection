@@ -196,7 +196,7 @@ def train_and_evaluate(
     best_state = None
     no_improve = 0
 
-    for epoch in range(1, epochs + 1):
+    for _epoch in range(1, epochs + 1):
         model.train()
         optimizer.zero_grad()
         logits, _ = model(x_dict, tr_msg, tr_idx)

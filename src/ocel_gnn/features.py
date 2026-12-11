@@ -303,7 +303,7 @@ def sample_balanced_intra_case_negatives(
         return np.empty((2, 0), dtype=np.int64)
 
     candidate_negatives: List[Tuple[int, int]] = []
-    for cid, node_indices in nodes_by_case.items():
+    for node_indices in nodes_by_case.values():
         if len(node_indices) < 2:
             continue
         for u in node_indices:
