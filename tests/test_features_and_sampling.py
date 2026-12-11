@@ -1,5 +1,3 @@
-import numpy as np
-
 from ocel_gnn.features import (
     extract_ocel_features,
     sample_balanced_intra_case_negatives,

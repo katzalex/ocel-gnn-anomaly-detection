@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "OCEL-GNN: Structural Process Anomaly Detection in Data-Scarce Environments"
+message: "If you use this software or BPMN-to-OCEL simulation benchmark, please cite it as below."
+type: software
+authors:
+  - family-names: Katzorke
+    given-names: Alexander
+  - family-names: Pöckl
+    given-names: Lukas
+  - family-names: Büchele
+    given-names: Elias
+  - family-names: Lebherz
+    given-names: Maximilian-Maria
+  - family-names: Peng
+    given-names: E. Y. W.
+repository-code: "https://github.com/katzalex/ocel-gnn-anomaly-detection"
+license: MIT
+keywords:
+  - graph-neural-networks
+  - pytorch-geometric
+  - ocel
+  - bpmn
+  - process-mining
+  - anomaly-detection

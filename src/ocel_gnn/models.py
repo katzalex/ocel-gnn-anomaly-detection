@@ -14,8 +14,6 @@ from __future__ import annotations
 
 from typing import Any, Dict, Tuple
 
-from .graph_builder import FOLLOWS_EDGE_TYPE
-
 
 def create_hetero_gat_autoencoder(
     metadata: Tuple[Any, Any],

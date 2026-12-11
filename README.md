@@ -2,6 +2,7 @@
 
 **Synthetic BPMN 2.0 → OCEL 2.0 Simulation & Heterogeneous Graph Attention Networks (GAT)**
 
+[![CI](https://github.com/katzalex/ocel-gnn-anomaly-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/katzalex/ocel-gnn-anomaly-detection/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch Geometric](https://img.shields.io/badge/PyG-HeteroGAT-3C2179?logo=pytorch&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

@@ -22,16 +22,16 @@ from typing import Dict, List, Optional
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.cm as cm
-import matplotlib.colors as mcolors
-import matplotlib.pyplot as plt
-import networkx as nx
-import numpy as np
-import pandas as pd
-import seaborn as sns
+import matplotlib.cm as cm  # noqa: E402
+import matplotlib.colors as mcolors  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+import networkx as nx  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import seaborn as sns  # noqa: E402
 
-from .features import extract_ocel_features
-from .simulator import get_project_root, load_process_config, simulate_ocel_log
+from .features import extract_ocel_features  # noqa: E402
+from .simulator import get_project_root, load_process_config, simulate_ocel_log  # noqa: E402
 
 
 def _configure_style() -> None:
