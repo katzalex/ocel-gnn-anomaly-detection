@@ -160,12 +160,17 @@ def simulate_ocel_log(
         # Lazily create per-case object instances as activities touch them
         case_object_ids: Dict[str, str] = {}
 
-        def get_or_create_obj(obj_bpmn_id: str, ts: datetime) -> str:
-            if obj_bpmn_id not in case_object_ids:
+        def get_or_create_obj(
+            obj_bpmn_id: str,
+            ts: datetime,
+            _case_idx: int = case_idx,
+            _case_object_ids: Dict[str, str] = case_object_ids,
+        ) -> str:
+            if obj_bpmn_id not in _case_object_ids:
                 meta = object_types_cfg[obj_bpmn_id]
                 obj_type = meta["name"]
-                oid = f"{obj_type.lower()}_c{case_idx:04d}"
-                case_object_ids[obj_bpmn_id] = oid
+                oid = f"{obj_type.lower()}_c{_case_idx:04d}"
+                _case_object_ids[obj_bpmn_id] = oid
                 ocel_objects[oid] = {
                     "ocel:type": obj_type,
                     "ocel:ovmap": {
@@ -174,7 +179,7 @@ def simulate_ocel_log(
                         "created_at": ts.isoformat(),
                     },
                 }
-            return case_object_ids[obj_bpmn_id]
+            return _case_object_ids[obj_bpmn_id]
 
         def record_activity(
             act_id: str,
@@ -182,6 +187,7 @@ def simulate_ocel_log(
             ts_start: datetime,
             gw_id: Optional[str] = None,
             chosen_target: Optional[str] = None,
+            _case_id: str = case_id,
         ) -> datetime:
             nonlocal event_counter
             act_cfg = activities_cfg[act_id]
@@ -207,7 +213,7 @@ def simulate_ocel_log(
                 "ocel:omap": omap,
                 "ocel:omap_qualifiers": qualifiers,
                 "ocel:vmap": {
-                    "sim_case_id_attr": case_id,
+                    "sim_case_id_attr": _case_id,
                     "step_attr": int(step_num),
                     "activity_duration_minutes_attr": float(round(dur_min, 2)),
                     "cost_attr": float(cost_eur),
