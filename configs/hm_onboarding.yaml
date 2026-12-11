@@ -1,0 +1,307 @@
+# Formalized HM Munich Employee Onboarding Process (BPMN 2.0 -> OCEL 2.0)
+# Faithful to Appendix 10.1 & 10.3 of "Module Paper: Digitalization with GNNs"
+# (Hochschule München, Prof. Dr.-Ing. Rainer Schmidt, June 2025).
+#
+# Supports two process variants:
+#   - as_is    : Original sequential onboarding process (21 tasks; paper benchmark)
+#   - parallel : Redesigned process parallelizing account/funding & onboarding steps (22 tasks)
+
+process_name: "HM Employee Onboarding Process"
+start_node: "StartEvent_Foerderbescheid"
+end_node: "Event_ENDE"
+
+resource_hourly_costs_eur:
+  Personalbeschaffung: 60.0
+  Bewerber: 0.0
+  Personalverwaltung: 50.0
+  Finanzabteilung: 70.0
+  Professor: 85.0
+  System: 0.0
+  DefaultResource: 20.0
+
+object_types:
+  DataObjectFoerderbescheid:
+    name: "Förderbescheid"
+    initial_status: "received"
+  DataObjectProjektantrag:
+    name: "Projektantrag"
+    initial_status: "created"
+  DataObjectStellenprofil_empty:
+    name: "Stellenprofil"
+    initial_status: "empty"
+  DataObjectBewerbung_reviewed:
+    name: "Bewerbung"
+    initial_status: "reviewed"
+  DataObjectReference_vertrag:
+    name: "Vertrag"
+    initial_status: "draft"
+
+activities:
+  Activity_foerderbescheid_trifft_ein:
+    name: "Förderbescheid trifft ein"
+    min_minutes: 1440
+    max_minutes: 1440
+    distribution: "fixed"
+    resources: ["Finanzabteilung"]
+    objects:
+      - {id: "DataObjectProjektantrag", qualifier: "writes"}
+      - {id: "DataObjectFoerderbescheid", qualifier: "writes"}
+  Activity_Konto_anfragen:
+    name: "Konto anfragen"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Finanzabteilung"]
+    objects:
+      - {id: "DataObjectFoerderbescheid", qualifier: "reads"}
+      - {id: "DataObjectProjektantrag", qualifier: "writes"}
+  Activity_Konto_anlegen:
+    name: "Konto anlegen"
+    min_minutes: 43200   # 30 days
+    max_minutes: 43200
+    distribution: "fixed"
+    resources: ["Finanzabteilung"]
+    objects:
+      - {id: "DataObjectFoerderbescheid", qualifier: "reads"}
+  Activity_Foerderbescheid_senden:
+    name: "Förderbescheid senden"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Finanzabteilung"]
+    objects:
+      - {id: "DataObjectFoerderbescheid", qualifier: "reads"}
+  Activity_Finanzmittel_reservieren:
+    name: "Finanzmittel reservieren"
+    min_minutes: 1440    # 1 day
+    max_minutes: 1440
+    distribution: "fixed"
+    resources: ["Finanzabteilung"]
+    objects:
+      - {id: "DataObjectFoerderbescheid", qualifier: "reads"}
+  Activity_Mitarbeiterdaten_abfragen:
+    name: "Mitarbeiterdaten abfragen"
+    min_minutes: 21600   # 15 days
+    max_minutes: 21600
+    distribution: "fixed"
+    resources: ["Personalverwaltung"]
+    objects:
+      - {id: "DataObjectStellenprofil_empty", qualifier: "writes"}
+  Activity_Mitarbeiterdaten_angeben:
+    name: "Mitarbeiterdaten angeben"
+    min_minutes: 1440    # 1 day
+    max_minutes: 1440
+    distribution: "fixed"
+    resources: ["Bewerber"]
+    objects:
+      - {id: "DataObjectStellenprofil_empty", qualifier: "writes"}
+  Activity_Ausschreibung_erstellen:
+    name: "Ausschreibung erstellen"
+    min_minutes: 21600   # 15 days
+    max_minutes: 21600
+    distribution: "fixed"
+    resources: ["Personalbeschaffung"]
+    objects:
+      - {id: "DataObjectStellenprofil_empty", qualifier: "reads"}
+  Activity_Stelle_ausschreiben:
+    name: "Stelle ausschreiben"
+    min_minutes: 41760   # 29 days
+    max_minutes: 44640   # 31 days
+    distribution: "normal"
+    resources: ["Personalbeschaffung"]
+    objects:
+      - {id: "DataObjectStellenprofil_empty", qualifier: "reads"}
+  Activity_interne_ausschreibung:
+    name: "interne Ausschreibung"
+    min_minutes: 2880    # 2 days
+    max_minutes: 2880
+    distribution: "fixed"
+    resources: ["Personalbeschaffung"]
+    objects: []
+  Activity_externe_ausschreibung:
+    name: "externe Ausschreibung"
+    min_minutes: 7200    # 5 days
+    max_minutes: 7200
+    distribution: "fixed"
+    resources: ["Personalbeschaffung"]
+    objects: []
+  Activity_Einsendungen_sichten:
+    name: "Einsendungen sichten"
+    min_minutes: 8640    # 6 days
+    max_minutes: 11520   # 8 days
+    distribution: "normal"
+    resources: ["Personalbeschaffung"]
+    objects:
+      - {id: "DataObjectBewerbung_reviewed", qualifier: "writes"}
+  Activity_Bewerbungsgesprache_fuhren:
+    name: "Bewerbungsgespräche führen"
+    min_minutes: 120
+    max_minutes: 120
+    distribution: "fixed"
+    resources: ["Personalbeschaffung", "Professor"]
+    objects:
+      - {id: "DataObjectBewerbung_reviewed", qualifier: "reads"}
+  Activity_Entscheidung_treffen:
+    name: "Bewerberentscheidung treffen"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Personalbeschaffung", "Professor"]
+    objects:
+      - {id: "DataObjectBewerbung_reviewed", qualifier: "reads"}
+  Activity_Bewerber_benachrichtigen:
+    name: "Bewerber benachrichtigen"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Personalbeschaffung"]
+    objects:
+      - {id: "DataObjectBewerbung_reviewed", qualifier: "reads"}
+  Activity_Vertrag_erstellen:
+    name: "Vertrag erstellen"
+    min_minutes: 8640    # 6 days
+    max_minutes: 11520   # 8 days
+    distribution: "normal"
+    resources: ["Personalverwaltung"]
+    objects:
+      - {id: "DataObjectReference_vertrag", qualifier: "writes"}
+  Activity_Vertrag_prufen:
+    name: "Vertrag prüfen"
+    min_minutes: 1440    # 1 day
+    max_minutes: 1440
+    distribution: "fixed"
+    resources: ["Personalverwaltung"]
+    objects:
+      - {id: "DataObjectReference_vertrag", qualifier: "writes"}
+  Activity_Vertrag_senden:
+    name: "Vertrag senden"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Personalverwaltung"]
+    objects:
+      - {id: "DataObjectReference_vertrag", qualifier: "writes"}
+  Activity_Vertrag_zuruck:
+    name: "Vertrag zurückbekommen"
+    min_minutes: 10
+    max_minutes: 20
+    distribution: "normal"
+    resources: ["Personalverwaltung"]
+    objects:
+      - {id: "DataObjectReference_vertrag", qualifier: "writes"}
+  Activity_Onboarding_starten:
+    name: "Onboarding Prozess starten"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Personalverwaltung"]
+    objects: []
+  Activity_Unterlagen_unterzeichnen:
+    name: "Einstellungsunterlagen unterzeichnen"
+    min_minutes: 60
+    max_minutes: 60
+    distribution: "fixed"
+    resources: ["Bewerber"]
+    objects:
+      - {id: "DataObjectReference_vertrag", qualifier: "writes"}
+  Activity_Onboarding_durchfuhren:
+    name: "(fachliches) Onboarding durchführen"
+    min_minutes: 1440
+    max_minutes: 1440
+    distribution: "fixed"
+    resources: ["Professor"]
+    objects: []
+
+gateways:
+  Gateway_XOR_direkte_Einstellung:
+    name: "direkte Einstellung?"
+    type: "xor"
+    paths:
+      - {target: "Activity_Konto_anfragen", probability: 0.30}
+      - {target: "Activity_Bewerber_benachrichtigen", probability: 0.70}
+  Gateway_XOR_Bewerber_vorhanden:
+    name: "Bewerber vorhanden?"
+    type: "xor"
+    paths:
+      - {target: "Activity_Einsendungen_sichten", probability: 0.70}
+      - {target: "Activity_externe_ausschreibung", probability: 0.30}
+  Gateway_XOR_Bewerber_ok:
+    name: "Bewerber ok?"
+    type: "xor"
+    paths:
+      - {target: "Activity_Stelle_ausschreiben", probability: 0.20}
+      - {target: "Activity_Bewerber_benachrichtigen", probability: 0.80}
+  Gateway_XOR_Vertrag_ok:
+    name: "Vertrag ok?"
+    type: "xor"
+    paths:
+      - {target: "Activity_Vertrag_erstellen", probability: 0.10}
+      - {target: "Activity_Vertrag_senden", probability: 0.90}
+
+variants:
+  as_is:
+    description: "Original sequential HM Onboarding BPMN model (paper benchmark)."
+    transitions:
+      StartEvent_Foerderbescheid: ["Activity_Konto_anfragen"]
+      Activity_Konto_anfragen: ["Activity_Konto_anlegen"]
+      Activity_Konto_anlegen: ["Activity_Foerderbescheid_senden"]
+      Activity_Foerderbescheid_senden: ["Activity_Finanzmittel_reservieren"]
+      Activity_Finanzmittel_reservieren: ["Gateway_XOR_direkte_Einstellung"]
+      # Override Gateway_XOR_direkte_Einstellung in as_is: 30% non-direct recruitment, 70% direct hire
+      Gateway_XOR_direkte_Einstellung:
+        - {target: "Activity_Mitarbeiterdaten_abfragen", probability: 0.30}
+        - {target: "Activity_Bewerber_benachrichtigen", probability: 0.70}
+      Activity_Mitarbeiterdaten_abfragen: ["Activity_Mitarbeiterdaten_angeben"]
+      Activity_Mitarbeiterdaten_angeben: ["Activity_Ausschreibung_erstellen"]
+      Activity_Ausschreibung_erstellen: ["Activity_Stelle_ausschreiben"]
+      Activity_Stelle_ausschreiben: ["Activity_interne_ausschreibung"]
+      Activity_interne_ausschreibung: ["Gateway_XOR_Bewerber_vorhanden"]
+      Activity_externe_ausschreibung: ["Activity_Einsendungen_sichten"]
+      Activity_Einsendungen_sichten: ["Activity_Bewerbungsgesprache_fuhren"]
+      Activity_Bewerbungsgesprache_fuhren: ["Activity_Entscheidung_treffen"]
+      Activity_Entscheidung_treffen: ["Gateway_XOR_Bewerber_ok"]
+      Activity_Bewerber_benachrichtigen: ["Activity_Vertrag_erstellen"]
+      Activity_Vertrag_erstellen: ["Activity_Vertrag_prufen"]
+      Activity_Vertrag_prufen: ["Gateway_XOR_Vertrag_ok"]
+      Activity_Vertrag_senden: ["Activity_Vertrag_zuruck"]
+      Activity_Vertrag_zuruck: ["Activity_Onboarding_starten"]
+      Activity_Onboarding_starten: ["Activity_Unterlagen_unterzeichnen"]
+      Activity_Unterlagen_unterzeichnen: ["Activity_Onboarding_durchfuhren"]
+      Activity_Onboarding_durchfuhren: ["Event_ENDE"]
+
+  parallel:
+    description: "Redesigned HM Onboarding BPMN model with parallelized funding, posting, and onboarding branches."
+    parallel_gateways:
+      Gateway_parallel1:
+        branches: ["Activity_Foerderbescheid_senden", "Activity_Finanzmittel_reservieren"]
+        join_before: "Activity_Vertrag_prufen"
+      Gateway_parallel3:
+        branches: ["Activity_Stelle_ausschreiben", "Activity_Finanzmittel_reservieren"]
+        join_before: "Activity_Vertrag_prufen"
+      Gateway_parallel5:
+        branches: ["Activity_Onboarding_durchfuhren", "Activity_Unterlagen_unterzeichnen"]
+        join_before: "Event_ENDE"
+    transitions:
+      StartEvent_Foerderbescheid: ["Activity_foerderbescheid_trifft_ein"]
+      Activity_foerderbescheid_trifft_ein: ["Gateway_XOR_direkte_Einstellung"]
+      Activity_Konto_anfragen: ["Activity_Konto_anlegen"]
+      Activity_Konto_anlegen: ["Gateway_parallel1"]
+      Activity_Foerderbescheid_senden: ["Activity_Mitarbeiterdaten_abfragen"]
+      Activity_Mitarbeiterdaten_abfragen: ["Activity_Mitarbeiterdaten_angeben"]
+      Activity_Mitarbeiterdaten_angeben: ["Activity_Ausschreibung_erstellen"]
+      Activity_Ausschreibung_erstellen: ["Gateway_parallel3"]
+      Activity_Stelle_ausschreiben: ["Activity_interne_ausschreibung"]
+      Activity_interne_ausschreibung: ["Gateway_XOR_Bewerber_vorhanden"]
+      Activity_externe_ausschreibung: ["Activity_Einsendungen_sichten"]
+      Activity_Einsendungen_sichten: ["Activity_Bewerbungsgesprache_fuhren"]
+      Activity_Bewerbungsgesprache_fuhren: ["Activity_Entscheidung_treffen"]
+      Activity_Entscheidung_treffen: ["Gateway_XOR_Bewerber_ok"]
+      Activity_Bewerber_benachrichtigen: ["Activity_Vertrag_erstellen"]
+      Activity_Vertrag_erstellen: ["Activity_Vertrag_prufen"]
+      Activity_Finanzmittel_reservieren: ["Activity_Vertrag_prufen"]
+      Activity_Vertrag_prufen: ["Gateway_XOR_Vertrag_ok"]
+      Activity_Vertrag_senden: ["Activity_Vertrag_zuruck"]
+      Activity_Vertrag_zuruck: ["Activity_Onboarding_starten"]
+      Activity_Onboarding_starten: ["Gateway_parallel5"]
+      Activity_Onboarding_durchfuhren: ["Event_ENDE"]
+      Activity_Unterlagen_unterzeichnen: ["Event_ENDE"]

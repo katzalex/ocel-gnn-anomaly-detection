@@ -1,0 +1,6 @@
+rank,activity_bpmn_id,activity_name,avg_anomaly_score,median_anomaly_score,max_anomaly_score,min_anomaly_score,instances_scored
+1,Activity_Bewerber_benachrichtigen,Bewerber benachrichtigen,0.010219,0.010179,0.028375,0.000231,1000
+2,Activity_Ausschreibung_erstellen,Ausschreibung erstellen,0.009665,0.004803,0.069291,0.003393,296
+3,Activity_Vertrag_erstellen,Vertrag erstellen,0.007059,0.010079,0.034977,0.000006,1172
+4,Activity_externe_ausschreibung,externe Ausschreibung,0.006849,0.004360,0.036747,0.000073,115
+5,Activity_Stelle_ausschreiben,Stelle ausschreiben,0.005931,0.004754,0.024197,0.000402,364

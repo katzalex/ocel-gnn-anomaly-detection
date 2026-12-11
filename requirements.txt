@@ -1,0 +1,15 @@
+# Core simulation, feature engineering, graph analysis & visualization
+numpy>=1.26
+pandas>=2.1
+networkx>=3.2
+matplotlib>=3.8
+seaborn>=0.13
+pyyaml>=6.0
+
+# GNN training, link prediction & embedding interpretability
+torch>=2.2
+torch-geometric>=2.5
+scikit-learn>=1.4
+
+# Testing
+pytest>=8.0

@@ -1,0 +1,9 @@
+activity_bpmn_id,activity_name,avg_anomaly_score,median_anomaly_score,max_anomaly_score,min_anomaly_score,instances_scored
+Activity_externe_ausschreibung,externe Ausschreibung,0.011739,0.012982,0.035038,0.000003,114
+Activity_interne_ausschreibung,interne Ausschreibung,0.005660,0.006197,0.014449,0.000003,368
+Activity_Stelle_ausschreiben,Stelle ausschreiben,0.005135,0.006186,0.007491,0.000021,368
+Activity_Entscheidung_treffen,Bewerberentscheidung treffen,0.004672,0.004657,0.028711,0.000032,368
+Activity_Bewerbungsgesprache_fuhren,Bewerbungsgespräche führen,0.004323,0.004392,0.026539,0.000007,368
+Activity_Ausschreibung_erstellen,Ausschreibung erstellen,0.003973,0.004094,0.004500,0.000010,296
+Activity_Vertrag_erstellen,Vertrag erstellen,0.001041,0.000448,0.013600,0.000006,1100
+Activity_Bewerber_benachrichtigen,Bewerber benachrichtigen,0.000837,0.000451,0.036500,0.000010,1000

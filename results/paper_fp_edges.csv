@@ -1,0 +1,6 @@
+source_activity,relation,target_activity,predicted_probability,reconstruction_error
+Stelle ausschreiben,follows,Einstellungsunterlagen unterzeichnen,0.9983,0.9983
+Vertrag senden,follows,Vertrag prüfen,0.9980,0.9980
+Finanzmittel reservieren,follows,Einstellungsunterlagen unterzeichnen,0.9977,0.9977
+Bewerberentscheidung treffen,follows,Stelle ausschreiben,0.9967,0.9967
+Ausschreibung erstellen,follows,Vertrag senden,0.9956,0.9956

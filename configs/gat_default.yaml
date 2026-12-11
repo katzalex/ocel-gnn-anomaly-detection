@@ -1,0 +1,34 @@
+# Default HeteroGATAutoencoder & leak-free training configuration
+seed: 42
+
+simulation:
+  process_config: "configs/hm_onboarding.yaml"
+  variant: "as_is"      # "as_is" (paper benchmark) or "parallel" (redesigned process)
+  num_cases: 1000
+  max_steps_per_case: 80
+
+split:
+  train_case_ratio: 0.70
+  val_case_ratio: 0.15
+  test_case_ratio: 0.15
+  neg_to_pos_ratio_train: 1.0
+  neg_to_pos_ratio_eval: 1.0
+
+model:
+  embedding_dim_activity: 32
+  embedding_dim_resource: 16
+  embedding_dim_gateway: 16
+  embedding_dim_object_type: 32
+  hidden_channels: 64
+  out_channels: 64
+  num_layers: 2
+  heads: 2
+  dropout: 0.15
+  decoder_type: "directed_mlp"  # "directed_mlp" (recommended) or "dot" (paper baseline)
+
+training:
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 200
+  patience: 30
+  min_delta: 0.0001
